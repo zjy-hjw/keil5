@@ -1,0 +1,22 @@
+# Keil ±‡“Î≤˙ŒÔ 
+*.o 
+*.d 
+*.crf 
+*.htm 
+*.lnp 
+*.axf 
+*.sct 
+*.map 
+*.lst 
+*.dep 
+*.bak 
+*.scr 
+*.uvgui.* 
+*.uvopt 
+*.uvoptx 
+*.uvguix.* 
+JLinkLog.txt 
+JLinkSettings.ini 
+Listings/ 
+Objects/ 
+DebugConfig/ 
