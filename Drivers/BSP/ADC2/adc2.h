@@ -36,10 +36,10 @@
 
 #define ADC2_ADCX_CHY_GPIO_PORT              GPIOB
 #define ADC2_ADCX_CHY_GPIO_PIN               GPIO_PIN_0
-#define ADC2_ADCX_CHY_GPIO_CLK_ENABLE()      do{ __HAL_RCC_GPIOA_CLK_ENABLE(); }while(0) /* PA口时钟使能 */
+#define ADC2_ADCX_CHY_GPIO_CLK_ENABLE()      do{ __HAL_RCC_GPIOB_CLK_ENABLE(); }while(0) /* PB口时钟使能 */
 
 #define ADC2_ADCX                            ADC2 
-#define ADC2_ADCX_CHY                        ADC_CHANNEL_0      /* 通道Y,  0 <= Y <= 17 */ 
+#define ADC2_ADCX_CHY                        ADC_CHANNEL_8      /* 通道Y,  0 <= Y <= 17 */ 
 #define ADC2_ADCX_CHY_CLK_ENABLE()           do{ __HAL_RCC_ADC2_CLK_ENABLE(); }while(0)  /* ADC1 时钟使能 */
 
 /* ADC单通道/多通道 DMA采集 DMA数据流相关 定义

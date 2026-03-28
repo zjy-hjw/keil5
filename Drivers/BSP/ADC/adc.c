@@ -27,7 +27,7 @@
 
 #include "./BSP/ADC/adc.h"
 #include "./SYSTEM/delay/delay.h"
-
+#include "./BSP/ADC2/adc2.h"
 
 ADC_HandleTypeDef g_adc_handle;   /* ADC¾ä±ú */
 
@@ -85,40 +85,36 @@ void HAL_ADC_MspInit(ADC_HandleTypeDef *hadc)
 {
     GPIO_InitTypeDef gpio;
 
-    /* ===== ADC1 ??? ===== */
+    /* ===== ADC1 ===== */
     if (hadc->Instance == ADC1)
     {
-        __HAL_RCC_ADC1_CLK_ENABLE();
-        __HAL_RCC_GPIOA_CLK_ENABLE();
+        ADC_ADCX_CHY_CLK_ENABLE();
+        ADC_ADCX_CHY_GPIO_CLK_ENABLE();
         __HAL_RCC_DMA2_CLK_ENABLE();
 
-        /* PA1 -> ADC1_IN1 */
-        gpio.Pin = GPIO_PIN_1;
+        gpio.Pin = ADC_ADCX_CHY_GPIO_PIN;
         gpio.Mode = GPIO_MODE_ANALOG;
         gpio.Pull = GPIO_NOPULL;
-        HAL_GPIO_Init(GPIOA, &gpio);
+        HAL_GPIO_Init(ADC_ADCX_CHY_GPIO_PORT, &gpio);
 
-        /* DMA2 Stream0, Channel0 ?? ADC1 */
-        HAL_NVIC_SetPriority(DMA2_Stream4_IRQn, 3, 3);
-        HAL_NVIC_EnableIRQ(DMA2_Stream4_IRQn);
+        HAL_NVIC_SetPriority(ADC_ADCX_DMASx_IRQn, 3, 3);
+        HAL_NVIC_EnableIRQ(ADC_ADCX_DMASx_IRQn);
     }
 
-    /* ===== ADC2 ??? ===== */
+    /* ===== ADC2 ===== */
     else if (hadc->Instance == ADC2)
     {
-        __HAL_RCC_ADC2_CLK_ENABLE();
-        __HAL_RCC_GPIOA_CLK_ENABLE();
+        ADC2_ADCX_CHY_CLK_ENABLE();
+        ADC2_ADCX_CHY_GPIO_CLK_ENABLE();
         __HAL_RCC_DMA2_CLK_ENABLE();
 
-        /* PA0 -> ADC2_IN0 */
-        gpio.Pin = GPIO_PIN_0;
+        gpio.Pin = ADC2_ADCX_CHY_GPIO_PIN;
         gpio.Mode = GPIO_MODE_ANALOG;
         gpio.Pull = GPIO_NOPULL;
-        HAL_GPIO_Init(GPIOA, &gpio);
+        HAL_GPIO_Init(ADC2_ADCX_CHY_GPIO_PORT, &gpio);
 
-        /* DMA2 Stream2, Channel1 ?? ADC2 */
-        HAL_NVIC_SetPriority(DMA2_Stream2_IRQn, 3, 3);
-        HAL_NVIC_EnableIRQ(DMA2_Stream2_IRQn);
+        HAL_NVIC_SetPriority(ADC2_ADCX_DMASx_IRQn, 3, 3);
+        HAL_NVIC_EnableIRQ(ADC2_ADCX_DMASx_IRQn);
     }
 }
 
